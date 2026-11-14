@@ -21,7 +21,7 @@ public interface ProductService {
      * Para evitar exponer campos que no se quiera, por si a futuro cambio la
      * estructura de los campos a exponer
      * 
-     * @param productf
+     * @param product
      * @return
      */
     default ProductResponseDTO mapEntityToResponseDto(Product product) {

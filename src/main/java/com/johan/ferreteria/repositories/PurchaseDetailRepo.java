@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.nio.file.LinkOption;
 
-public interface PurchaseDetailRepo extends JpaRepository<PurchaseDetail, LinkOption> {
+public interface PurchaseDetailRepo extends JpaRepository<PurchaseDetail, Long> {
 
 
     //buscar los detalles por su identificador de compra
