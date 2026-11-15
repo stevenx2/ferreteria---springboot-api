@@ -21,4 +21,6 @@ public interface SaleDetailRepo extends JpaRepository<SaleDetail,Long> {
 
     Iterable<SaleDetail> findByUnitPriceGreaterThan(float price);
     Iterable<SaleDetail> findByUnitPriceLessThan(float price);
+
+    boolean existsBySale_Id(Long id);
 }

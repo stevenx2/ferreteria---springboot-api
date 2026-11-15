@@ -65,7 +65,13 @@ public class SaleServiceImplTest {
         assertEquals(2026,sales.getFirst().getDate().getYear());
         assertEquals(Month.JUNE,sales.getFirst().getDate().getMonth());
         assertEquals(1,sales.getFirst().getDate().getDayOfMonth());
+
+        //Debe lanzar excepción cuando quiero obtener las ventas a un cliente que no existe
+        assertThrows(ResourceNotFoundException.class,()->saleService.findByClientId(999L));
     }
+
+
+
 
 
     @Test
@@ -77,6 +83,9 @@ public class SaleServiceImplTest {
         assertEquals(2026,sales.getFirst().getDate().getYear());
         assertEquals(Month.JUNE,sales.getFirst().getDate().getMonth());
         assertEquals(1,sales.getFirst().getDate().getDayOfMonth());
+
+        //Debe lanzar excepción cuando quiero obtener las ventas a un cliente que no existe
+        assertThrows(ResourceNotFoundException.class,()->saleService.findByClientName("Carlos Hinestroza"));
     }
 
 

@@ -6,6 +6,7 @@ import com.johan.ferreteria.entities.Product;
 import com.johan.ferreteria.entities.Sale;
 import com.johan.ferreteria.entities.SaleDetail;
 import com.johan.ferreteria.problem.ResourceNotFoundException;
+import com.johan.ferreteria.problem.SaleNoDetailsRegisteredException;
 import com.johan.ferreteria.repositories.ProductRepo;
 import com.johan.ferreteria.repositories.SaleDetailRepo;
 import com.johan.ferreteria.repositories.SaleRepo;
@@ -77,6 +78,21 @@ public class SaleDetailServiceImpl implements SaleDetailService {
     @Transactional(readOnly = true)
     @Override
     public List<SaleDetailResponseDTO> findBySaleId(Long id) {
+
+        //si la venta no existe, lanzo una excepción
+        if(!saleRepo.existsById(id)){
+            throw new ResourceNotFoundException(
+                    messageSource.getMessage("saleDetail.saleId.notFound",null,LocaleContextHolder.getLocale())
+            );
+        }
+
+        //Si la venta no cuenta con detalles, lanzo una excepción
+        if(!saleDetailRepo.existsBySale_Id(id)){
+            throw  new SaleNoDetailsRegisteredException(
+                    messageSource.getMessage("saleDetail.sale.detailsNotFound",new Object[]{id},LocaleContextHolder.getLocale())
+            );
+        }
+
         return StreamSupport.stream(
                 saleDetailRepo.findBySale_Id(id).spliterator(),
                 false

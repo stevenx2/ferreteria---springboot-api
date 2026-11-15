@@ -69,6 +69,15 @@ public class SaleServiceImpl implements SaleService {
     @Transactional(readOnly = true)
     @Override
     public List<SaleResponseDTO> findByClientId(Long id) {
+
+        //Lanzo excepción si el cliente no existe
+        if(!clientRepo.existsById(id)){
+            throw  new ResourceNotFoundException(
+                    messageSource.getMessage("client.notFound",null,LocaleContextHolder.getLocale())
+            );
+        }
+
+        //obtengo las ventas, mapeo los objetos y retorno la lista
         return StreamSupport.stream(
                         saleRepo.findByClient_Id(id).spliterator(),
                         false
@@ -86,6 +95,15 @@ public class SaleServiceImpl implements SaleService {
     @Transactional(readOnly = true)
     @Override
     public List<SaleResponseDTO> findByClientName(String name) {
+
+        //Lanzo excepción si el cliente no existe
+        if(!clientRepo.existsByName(name)){
+            throw  new ResourceNotFoundException(
+                    messageSource.getMessage("client.notFound",null,LocaleContextHolder.getLocale())
+            );
+        }
+
+        //obtengo las ventas, mapeo los objetos y retorno la lista
         return StreamSupport.stream(
                         saleRepo.findByClient_Name(name).spliterator(),
                         false

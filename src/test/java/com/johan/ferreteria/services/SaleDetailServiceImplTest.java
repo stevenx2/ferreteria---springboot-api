@@ -4,6 +4,7 @@ package com.johan.ferreteria.services;
 import com.johan.ferreteria.dto.SaleDetailRequestDTO;
 import com.johan.ferreteria.dto.SaleDetailResponseDTO;
 import com.johan.ferreteria.problem.ResourceNotFoundException;
+import com.johan.ferreteria.problem.SaleNoDetailsRegisteredException;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,6 +74,22 @@ public class SaleDetailServiceImplTest {
 
         //el total de la venta con identificador 1 debe ser 1.130.000
         assertEquals(1130000,totalPrice);
+
+    }
+
+
+    /**
+     * test de los casos en el que el método FindBySaleId(); puede lanzar excepciones
+     */
+    @Test
+    void testFindBySaleIdThrowsExceptions(){
+        //si la venta no existe, se debe lanzar una excepción de tipo ResourceNotFoundException
+        assertThrows(ResourceNotFoundException.class,()-> saleDetailService.findBySaleId(9999L));
+
+        /**
+         * aunque la venta exista, si esta no tiene ningún detalle debe lanzar una excepción de tipo SaleNoDetailsRegisteredException
+         */
+        assertThrows(SaleNoDetailsRegisteredException.class,()-> saleDetailService.findBySaleId(2L));
 
     }
 

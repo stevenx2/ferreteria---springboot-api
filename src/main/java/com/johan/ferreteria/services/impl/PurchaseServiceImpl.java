@@ -95,6 +95,7 @@ public class PurchaseServiceImpl implements PurchaseService {
     @Override
     public List<PurchaseResponseDTO> findAllBySupplierId(Long id) {
 
+        // si el proveedor no existe, lanzo una excepción
         if (!supplierRepo.existsById(id)) {
             throw new ResourceNotFoundException(
                     messageSource.getMessage(

@@ -55,7 +55,7 @@ INSERT INTO sale_details (sale_id, product_id, quantity, unit_price) VALUES
 (1, 2, 5, 125000.00),
 (1, 3, 1, 185000),
 (1, 1, 5, 32000.00),
-(2, 3, 1, 185000.00), -- Venta 2: 1 Taladro
+(6, 3, 1, 185000.00), -- Venta 2: 1 Taladro
 (3, 2, 20, 25000.00), -- Venta 3: 20 Varillas
 (4, 4, 2, 65000.00),  -- Venta 4: 2 Pinturas
 (5, 5, 2, 28500.00),  -- Venta 5: 2 Juegos de destornilladores
