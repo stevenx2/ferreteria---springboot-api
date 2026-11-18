@@ -15,6 +15,8 @@ import com.johan.ferreteria.dto.ProductResponseDTO;
 import com.johan.ferreteria.problem.ResourceNotFoundException;
 import static org.assertj.core.api.Assertions.assertThat;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.context.annotation.Import;
+import com.johan.ferreteria.TestcontainersConfiguration;
 
 @Sql(
         scripts = {
@@ -25,6 +27,7 @@ import org.springframework.test.annotation.DirtiesContext;
 )
 @SpringBootTest
 @Transactional
+@Import(TestcontainersConfiguration.class)
 public class ProductServiceImplTest {
 
     @Autowired

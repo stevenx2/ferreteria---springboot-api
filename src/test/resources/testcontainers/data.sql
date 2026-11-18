@@ -84,3 +84,41 @@ INSERT INTO purchase_details (purchase_id, product_id, quantity, unit_cost) VALU
 (4, 2, 200, 19000.00), -- Compra 4: 200 Varillas
 (5, 4, 30, 45000.00),  -- Compra 5: 30 Pinturas
 (6, 1, 150, 24000.00); -- Compra 6: 150 Bultos de cemento
+
+
+-- ==========================================
+-- 8. REGISTROS PARA ROLES
+-- ==========================================
+INSERT INTO roles (role_name) VALUES
+('ADMIN'),
+('EMPLOYEE'),
+('CLIENT');
+
+
+-- ==========================================
+-- 9. REGISTROS PARA USERS (Usuarios del sistema)
+-- ==========================================
+INSERT INTO users (username, password, enabled) VALUES
+('carlos_cliente', '$2a$10$scYaCDwJZuCyU/M8035rQe1WKMOgTpCSx5SIk1Mg0SGRBYkEwkqQO', TRUE), -- password1 (Rol: CLIENT)
+('pedro_empleado', '$2a$10$TvbFgNxpx0t3Edlc7ELYXu/XiVx8FHQOKEsao2Olx3RnsSiuPqF3C', TRUE), -- password2 (Rol: EMPLOYEE)
+('ana_super',      '$2a$10$mH43MI.sPBkwHOp0a1hJ6uhs5XFmdtxrWd1Pjt55pZMp3gEWpurl2', TRUE), -- password3 (Roles: EMPLOYEE y ADMIN)
+('admin_master',   '$2a$10$xr.rOUSv8I4zKbKmnKuLueizVtWzcJBGfPgkEAyRoDxgHdqL6UBXO', TRUE); -- password4 (Rol: ADMIN)
+
+
+-- ==========================================
+-- 10. ASIGNACIÓN DE ROLES (user_roles)
+-- ==========================================
+INSERT INTO user_roles (user_id, role_name) VALUES
+(1, 'CLIENT'),    -- carlos_cliente
+(2, 'EMPLOYEE'),  -- pedro_empleado
+(3, 'EMPLOYEE'),  -- ana_super (Rol 1)
+(3, 'ADMIN'),     -- ana_super (Rol 2)
+(4, 'ADMIN');     -- admin_master
+
+
+-- ==========================================
+-- 11. VINCULAR USUARIO CLIENTE CON LA TABLA CLIENTS
+-- ==========================================
+-- Vinculamos el user_id 1 ('carlos_cliente') con el primer cliente registrado (Carlos Pérez)
+UPDATE clients SET user_id = 1 WHERE client_id = 1;
+

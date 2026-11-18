@@ -15,7 +15,10 @@ import org.springframework.transaction.annotation.Transactional;
 import com.johan.ferreteria.dto.SupplierRequestDTO;
 import com.johan.ferreteria.dto.SupplierResponseDTO;
 import com.johan.ferreteria.problem.ResourceNotFoundException;
-import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.context.annotation.Import;
+import com.johan.ferreteria.TestcontainersConfiguration;
+
+
 
 @Sql(
         scripts = {
@@ -26,6 +29,7 @@ import org.springframework.test.annotation.DirtiesContext;
 )
 @SpringBootTest
 @Transactional
+@Import(TestcontainersConfiguration.class)
 public class SupplierServiceImplTest {
 
     @Autowired

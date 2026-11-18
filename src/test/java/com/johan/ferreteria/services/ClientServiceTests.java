@@ -12,6 +12,8 @@ import com.johan.ferreteria.problem.ResourceNotFoundException;
 
 import jakarta.transaction.Transactional;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.context.annotation.Import;
+import com.johan.ferreteria.TestcontainersConfiguration;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,6 +35,7 @@ import org.springframework.test.context.jdbc.Sql;
 )
 @SpringBootTest
 @Transactional
+@Import(TestcontainersConfiguration.class)
 public class ClientServiceTests {
 
    

@@ -10,6 +10,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.context.annotation.Import;
+import com.johan.ferreteria.TestcontainersConfiguration;
 
 import java.time.LocalDateTime;
 import java.time.Month;
@@ -30,6 +32,7 @@ import org.springframework.test.annotation.DirtiesContext;
 )
 @Transactional
 @SpringBootTest
+@Import(TestcontainersConfiguration.class)
 public class SaleServiceImplTest {
 
 

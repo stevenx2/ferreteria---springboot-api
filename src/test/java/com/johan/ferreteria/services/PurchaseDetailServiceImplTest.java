@@ -12,6 +12,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.jdbc.Sql;
+import org.springframework.context.annotation.Import;
+import com.johan.ferreteria.TestcontainersConfiguration;
 
 import java.util.List;
 
@@ -26,6 +28,7 @@ import static org.junit.jupiter.api.Assertions.*;
 )
 @SpringBootTest
 @Transactional
+@Import(TestcontainersConfiguration.class)
 public class PurchaseDetailServiceImplTest {
 
     @Autowired
