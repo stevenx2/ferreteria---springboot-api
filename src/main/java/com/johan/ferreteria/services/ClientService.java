@@ -30,7 +30,7 @@ public interface ClientService {
         response.setClient_id(client.getId());
         response.setAddress(client.getAddress());
         response.setName(client.getName());
-        response.setPhone_number(client.getPhone_number());
+        response.setPhone_number(client.getPhoneNumber());
         return response;
     }
 

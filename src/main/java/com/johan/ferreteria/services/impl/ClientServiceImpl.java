@@ -71,7 +71,7 @@ public class ClientServiceImpl implements ClientService {
          */
         Client toSave = new Client();
         toSave.setName(client.getName());
-        toSave.setPhone_number(client.getPhone_number());
+        toSave.setPhoneNumber(client.getPhone_number());
         toSave.setAddress(client.getAddress());
 
         // guarda al cliente
@@ -93,7 +93,7 @@ public class ClientServiceImpl implements ClientService {
 
         found.setAddress(client.getAddress());
         found.setName(client.getName());
-        found.setPhone_number(client.getPhone_number());
+        found.setPhoneNumber(client.getPhone_number());
 
         Client saved = clientRepo.save(found);
         return mapEntityToResponseDto(saved);
