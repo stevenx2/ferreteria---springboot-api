@@ -9,7 +9,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com.johan.ferreteria.dto.ClientRequestDTO;
 import com.johan.ferreteria.dto.ClientResponseDTO;
 import com.johan.ferreteria.entities.Client;
@@ -18,7 +17,7 @@ import com.johan.ferreteria.services.ClientService;
 import com.johan.ferreteria.problem.ResourceNotFoundException;
 
 /**
- * 
+ *
  * ClientServiceImpl
  * Servicio de los clientes
  */
@@ -39,7 +38,7 @@ public class ClientServiceImpl implements ClientService {
 
         if (!clientRepo.existsById(id)) {
             throw new ResourceNotFoundException(
-                    messageSource.getMessage("resource.notfound", new Object[] { id },
+                    messageSource.getMessage("resource.notfound", new Object[]{id},
                             LocaleContextHolder.getLocale()));
 
         }
@@ -88,7 +87,7 @@ public class ClientServiceImpl implements ClientService {
     public ClientResponseDTO update(Long id, ClientRequestDTO client) {
 
         Client found = clientRepo.findById(id).orElseThrow(
-                () -> new ResourceNotFoundException(messageSource.getMessage("resource.notfound", new Object[] { id },
+                () -> new ResourceNotFoundException(messageSource.getMessage("resource.notfound", new Object[]{id},
                         LocaleContextHolder.getLocale())));
 
         found.setAddress(client.getAddress());
@@ -103,13 +102,13 @@ public class ClientServiceImpl implements ClientService {
     public ClientResponseDTO findById(Long id) {
 
         Client found = clientRepo.findById(id).orElseThrow(
-                () -> new ResourceNotFoundException(messageSource.getMessage("resource.notfound", new Object[] { id },
+                () -> new ResourceNotFoundException(messageSource.getMessage("resource.notfound", new Object[]{id},
                         LocaleContextHolder.getLocale())));
 
         return mapEntityToResponseDto(found);
     }
 
-    @Transactional (readOnly = true)
+    @Transactional(readOnly = true)
     @Override
     public List<ClientResponseDTO> findByNameContaining(String name) {
         return StreamSupport
@@ -119,4 +118,22 @@ public class ClientServiceImpl implements ClientService {
 
     }
 
+
+    /**
+     * Busco el cliente por su nombre de usuario. Este método es útil para permitir que un cliente solo pueda buscarse
+     * a si mismo y no comprometer la seguridad de los demás clientes
+     * @param username el nombre de usuario del cliente
+     * @return objeto que representa al Cliente, junto con datos como su teléfono,dirección y nombre
+     */
+    @Transactional(readOnly = true)
+    @Override
+    public ClientResponseDTO findByUsername(String username) {
+        Client client = clientRepo.findByUser_username(username)
+                .orElseThrow(
+                        () -> new ResourceNotFoundException(messageSource.getMessage("client.notFound", null,
+                                LocaleContextHolder.getLocale())));
+
+
+        return this.mapEntityToResponseDto(client);
+    }
 }

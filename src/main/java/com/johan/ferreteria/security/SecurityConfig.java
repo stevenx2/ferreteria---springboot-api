@@ -56,16 +56,35 @@ public class SecurityConfig {
 
                                 /**
                                  * CLIENTES:
+                                 *
                                  */
-                                .requestMatchers(HttpMethod.POST, "/api/v1/clients")
-                                .permitAll()
 
-                                //
+                                //cualquiera puede registrar un nuevo usuarios con rol 'CLIENT'
+                                .requestMatchers(HttpMethod.POST, "/api/v1/auth/register").permitAll()
+
+
+                                /**
+                                 * solo usuarios con rol 'EMPLOYEE' y 'ADMIN' pueden crear clientes de manera presencial
+                                 * y asignar un usuario a clientes existentes
+                                 */
+
+                                .requestMatchers(HttpMethod.POST, "/api/v1/clients/**")
+                                .hasAnyRole("EMPLOYEE", "ADMIN")
+
+
+                                // solo usuarios con rol 'CLIENT' pueden editar sus propios datos
+                                .requestMatchers(HttpMethod.PUT, "/api/v1/clients/me").hasRole("CLIENT")
+
+                                // usuarios con rol 'EMPLOYEE' y 'ADMIN' pueden editar a todos los clientes
+                                .requestMatchers(HttpMethod.PUT, "/api/v1/clients/**")
+                                .hasAnyRole("EMPLOYEE", "ADMIN")
+
+
+
                                 .requestMatchers(HttpMethod.GET, "/api/v1/clients/**")
                                 .hasAnyRole("CLIENT", "EMPLOYEE", "ADMIN")
 
-                                .requestMatchers(HttpMethod.PUT, "/api/v1/clients/**")
-                                .hasAnyRole("CLIENT", "EMPLOYEE", "ADMIN")
+
 
                                 .requestMatchers(HttpMethod.DELETE, "/api/v1/clients/**").hasRole("ADMIN")
 

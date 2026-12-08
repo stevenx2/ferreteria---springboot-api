@@ -2,6 +2,7 @@ package com.johan.ferreteria.services;
 
 import java.util.List;
 
+import com.johan.ferreteria.security.entities.AppUser;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -31,6 +32,9 @@ public interface ClientService {
         response.setAddress(client.getAddress());
         response.setName(client.getName());
         response.setPhone_number(client.getPhoneNumber());
+
+        AppUser user = client.getUser();
+        response.setUserId(user != null ? user.getId() :null);
         return response;
     }
 
@@ -49,6 +53,11 @@ public interface ClientService {
 
     ClientResponseDTO findById(Long id);
 
+    //Buscar un cliente mediante su nombre de usuario
+    ClientResponseDTO findByUsername(String username);
+
     //Retorna lista de los clientes que tengan la cadena dada en su nombre, no importa si es una sola letra.
     List<ClientResponseDTO> findByNameContaining(String name);
+
+
 }

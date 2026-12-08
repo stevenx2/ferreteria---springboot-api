@@ -27,6 +27,7 @@ public class ClientResponseDTO {
 
     private String address;
 
-    
-    
+    // Usuario del cliente (puede ser nulo si no tiene cuenta)
+    private Integer userId;
+
 }

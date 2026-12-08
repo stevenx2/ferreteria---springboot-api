@@ -14,4 +14,6 @@ public interface AppUserRepository extends JpaRepository<AppUser,Integer> {
      * Este es el único método que se usa en este repositorio. Es usado en el UserDetailsService
      */
     Optional<AppUser> findByUsername(String username);
+
+    boolean existsByUsername(String username);
 }

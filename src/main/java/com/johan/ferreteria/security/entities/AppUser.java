@@ -1,6 +1,7 @@
 package com.johan.ferreteria.security.entities;
 
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -19,20 +20,25 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "users")
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class AppUser {
 
 
+    @EqualsAndHashCode.Include
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
     private Integer id;
 
+    @EqualsAndHashCode.Include
     @Column(nullable = false, unique = true, length = 60)
     private String username;
 
+    @EqualsAndHashCode.Include
     @Column(nullable = false)
     private String password;
 
+    @EqualsAndHashCode.Include
     @Column(nullable = false)
     private Boolean enabled = true;
 

@@ -6,10 +6,12 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -43,7 +45,7 @@ public class GlobalExceptionHandler {
 
     // 404 - No se encontraron los detalles de una venta
     @ExceptionHandler(SaleNoDetailsRegisteredException.class)
-    public ResponseEntity<ErrorDetails> handleSaleNoDetailsRegistered(SaleNoDetailsRegisteredException ex){
+    public ResponseEntity<ErrorDetails> handleSaleNoDetailsRegistered(SaleNoDetailsRegisteredException ex) {
 
 
         ErrorDetails error = new ErrorDetails(
@@ -58,7 +60,7 @@ public class GlobalExceptionHandler {
 
     // 404 - No se encontraron ventas por parte de un proveedor a la ferreteria (Purchase)
     @ExceptionHandler(SupplierNoSalesRegisteredException.class)
-    public ResponseEntity<ErrorDetails> handleSupplierNoSalesRegistered(SupplierNoSalesRegisteredException ex){
+    public ResponseEntity<ErrorDetails> handleSupplierNoSalesRegistered(SupplierNoSalesRegisteredException ex) {
         ErrorDetails error = new ErrorDetails(
                 ex.getMessage(),
                 HttpStatus.NOT_FOUND.value()
@@ -66,8 +68,6 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
-
-
 
 
     // 400 - Datos enviados incorrectamente en el cuerpo de la petición
@@ -170,6 +170,35 @@ public class GlobalExceptionHandler {
     }
 
 
+    //Cuando no tienes los roles necesarios para acceder a un recurso
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    public ResponseEntity<?> handleAuthorizationDeniedException(AuthorizationDeniedException ex, Locale locale) {
+
+
+        String message = messageSource.getMessage(
+                "request.authorizationDenied.error",
+                null,
+                locale
+        );
+
+        ErrorDetails error = new ErrorDetails(
+                message,
+                HttpStatus.FORBIDDEN.value()
+        );
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
+    }
+
+
+    // Errores HTTP controlados
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ErrorDetails> handleResponseStatusException(ResponseStatusException ex) {
+        int status = ex.getStatusCode().value();
+        ErrorDetails error = new ErrorDetails(ex.getReason(), status);
+        return ResponseEntity.status(ex.getStatusCode()).body(error);
+    }
+
+
     // 500 - Cualquier error inesperado que no tenga un manejador específico
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDetails> handleGlobalException(
@@ -191,6 +220,15 @@ public class GlobalExceptionHandler {
     }
 
 
+    // 400 - se realizó una petición de manera incorrecta, por ahora solo contempla errores de creación de un usuario.
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<ErrorDetails> handleBadRequestException(BadRequestException ex) {
+
+        ErrorDetails error = new ErrorDetails(ex.getMessage()
+                , HttpStatus.BAD_REQUEST.value());
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
 
 
 }

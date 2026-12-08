@@ -70,6 +70,30 @@ public class ClientServiceTests {
         assertTrue(result.isFirst());
 
     }
+
+
+    /**
+     * test para buscar un cliente por su nombre de usuario
+     */
+    @Test
+    void testFindByUsername(){
+        ClientResponseDTO client = clientService.findByUsername("carlos_cliente");
+
+        assertNotNull(client);
+        assertEquals("Carlos Pérez",client.getName());
+        assertEquals("+573123456789",client.getPhone_number());
+        assertEquals("Transversal 54 # 70-20, Medellín",client.getAddress());
+    }
+
+    @Test
+    void testFindUsernameThrowsException(){
+        //Si el usuario NO existe debe lanzar una excepción
+        assertThrows(ResourceNotFoundException.class,()-> clientService.findByUsername("dsdsfefefd"));
+
+        //Si el usuario existe, pero no es un cliente, se debe lanzar una excepción
+        assertThrows(ResourceNotFoundException.class,()-> clientService.findByUsername("admin_master"));
+
+    }
     
 
 
