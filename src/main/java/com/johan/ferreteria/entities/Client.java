@@ -36,6 +36,9 @@ public class Client {
     @Column(name = "address ")
     private String address;
 
+    @Column(name = "active", nullable = false)
+    private Boolean active = true;
+
     /**
      * un cliente puede tener un usuario si está registrado en una app web o aplicación de cualquier tipo
      */

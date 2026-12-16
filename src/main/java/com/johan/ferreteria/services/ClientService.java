@@ -49,7 +49,6 @@ public interface ClientService {
 
     ClientResponseDTO update(Long id, ClientRequestDTO client);
 
-    void deleteById(Long id);
 
     ClientResponseDTO findById(Long id);
 
@@ -58,6 +57,11 @@ public interface ClientService {
 
     //Retorna lista de los clientes que tengan la cadena dada en su nombre, no importa si es una sola letra.
     List<ClientResponseDTO> findByNameContaining(String name);
+
+    //desactiva un cleinte
+    void deactivate(Long id);
+
+    void activate(Long id, boolean activateUser);
 
 
 }

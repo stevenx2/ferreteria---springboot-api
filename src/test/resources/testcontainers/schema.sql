@@ -25,6 +25,7 @@ CREATE TABLE clients
     name         VARCHAR(100) NOT NULL,
     phone_number VARCHAR(20)  NOT NULL,
     address      VARCHAR(150) NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
     FOREIGN KEY(user_id) REFERENCES users(user_id)
 );
 
