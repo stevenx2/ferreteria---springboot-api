@@ -41,56 +41,59 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth ->
                         auth
                                 // PRODUCTOS: cualquiera puede hacer peticiones GET de los productos
-                                .requestMatchers(HttpMethod.GET, "/api/v1/products/**")
+                                .requestMatchers(HttpMethod.GET, "/v1/products/**")
                                 .hasAnyRole("CLIENT", "EMPLOYEE", "ADMIN")
 
                                 // las otras peticiones de productos (PUT,POST y DELETE) solo las pueden realizar empleados y administradores
-                                .requestMatchers("/api/v1/products/**")
+                                .requestMatchers("/v1/products/**")
                                 .hasAnyRole("EMPLOYEE", "ADMIN")
 
 
                                 // Solo empleados y administradores pueden hacer peticiones a los endpoints de los proveedores (GET,POST,PUT,DELETE)
-                                .requestMatchers("/api/v1/suppliers/**")
+                                .requestMatchers("/v1/suppliers/**")
                                 .hasAnyRole("EMPLOYEE", "ADMIN")
 
 
                                 /**
-                                 * CLIENTES:
+                                 * CLIENTES:-------------------------------------------------------------------------------------------------------
                                  *
                                  */
 
                                 //cualquiera puede registrar un nuevo usuarios con rol 'CLIENT'
-                                .requestMatchers(HttpMethod.POST, "/api/v1/auth/register").permitAll()
+                                .requestMatchers(HttpMethod.POST, "/v1/auth/register").permitAll()
 
 
+                                 //solo administradores pueden activar y desactivar clientes
+                                .requestMatchers(HttpMethod.POST,"/v1/clients/*/activate","/v1/clients/*/deactivate")
+                                .hasRole("ADMIN")
                                 /**
                                  * solo usuarios con rol 'EMPLOYEE' y 'ADMIN' pueden crear clientes de manera presencial
                                  * y asignar un usuario a clientes existentes
                                  */
 
-                                .requestMatchers(HttpMethod.POST, "/api/v1/clients/**")
+                                .requestMatchers(HttpMethod.POST, "/v1/clients/**")
                                 .hasAnyRole("EMPLOYEE", "ADMIN")
 
 
                                 // solo usuarios con rol 'CLIENT' pueden editar sus propios datos
-                                .requestMatchers(HttpMethod.PUT, "/api/v1/clients/me").hasRole("CLIENT")
+                                .requestMatchers(HttpMethod.PUT, "/v1/clients/me").hasRole("CLIENT")
 
                                 // usuarios con rol 'EMPLOYEE' y 'ADMIN' pueden editar a todos los clientes
-                                .requestMatchers(HttpMethod.PUT, "/api/v1/clients/**")
+                                .requestMatchers(HttpMethod.PUT, "/v1/clients/**")
                                 .hasAnyRole("EMPLOYEE", "ADMIN")
 
 
+                                // cliente solo puede obtenerse a si mismo
+                                .requestMatchers(HttpMethod.GET, "/v1/clients/me").hasRole("CLIENT")
 
-                                .requestMatchers(HttpMethod.GET, "/api/v1/clients/**")
-                                .hasAnyRole("CLIENT", "EMPLOYEE", "ADMIN")
+                                // empleados y administradores pueden acceder a todos los demás endpoints
+                                .requestMatchers(HttpMethod.GET, "/v1/clients/**")
+                                .hasAnyRole("EMPLOYEE", "ADMIN")
 
-
-
-                                .requestMatchers(HttpMethod.DELETE, "/api/v1/clients/**").hasRole("ADMIN")
-
-
-                                // USUARIOS
-                                .requestMatchers("/api/v1/users/**")
+                                /**
+                                 * USUARIOS -------------------------------------------------------------------------------------------------------
+                                 */
+                                .requestMatchers("/v1/users/**")
                                 .hasRole("ADMIN")
 
 
